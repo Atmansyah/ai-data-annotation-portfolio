@@ -834,6 +834,84 @@ document.querySelectorAll('.co-toggle').forEach(function (b) {
 })();
 </script>
 
+<!-- ============================================================
+  TREE ADD-ON - pohon Natal dengan lampu kedap-kedip di SISI KIRI
+  gundukan salju antara About Me dan Skills (Santa ada di sisi kanan).
+  CARA PASANG: tempel blok <script> ini di atas </body>,
+  SETELAH script santa-addon. Tidak perlu mengubah yang lain.
+============================================================ -->
+<script>
+(function () {
+  var css =
+    '.xmas-tree{position:absolute;left:5%;bottom:12px;z-index:2;pointer-events:none;user-select:none;' +
+      'transform-origin:0 100%;filter:drop-shadow(0 0 8px rgba(0,229,255,.25))}' +
+    '.xmas-tree svg{width:104px;height:132px;display:block;overflow:visible}' +
+    '.tree-light{animation:treeBlink 1.4s ease-in-out infinite;filter:drop-shadow(0 0 3px currentColor)}' +
+    '@keyframes treeBlink{0%,100%{opacity:1}50%{opacity:.2}}' +
+    '.tree-star{transform-box:fill-box;transform-origin:center;animation:treeStar 2s ease-in-out infinite;' +
+      'filter:drop-shadow(0 0 5px #ffd740)}' +
+    '@keyframes treeStar{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}' +
+    '@media (max-width:760px){.xmas-tree{transform:scale(.7);left:3%}}' +
+    '@media (prefers-reduced-motion:reduce){.tree-light,.tree-star{animation:none}}' +
+    'body.no-snow .xmas-tree{display:none}';
+  var st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  var COLORS = ['#ff5252', '#ffd740', '#40c4ff', '#ff80ab', '#69f0ae', '#ffab40'];
+  var LIGHTS = [
+    [45,36],[57,44],[38,52],[62,52],
+    [40,60],[58,64],[30,76],[68,78],[48,72],
+    [30,92],[52,90],[70,94],[18,103],[40,100],[62,104],[80,104]
+  ];
+
+  function lights() {
+    return LIGHTS.map(function (p, i) {
+      var c = COLORS[i % COLORS.length];
+      // durasi dan jeda berbeda-beda supaya kedipnya tidak serempak
+      var dur = (1 + (i % 4) * 0.35).toFixed(2);
+      var delay = ((i * 0.37) % 1.6).toFixed(2);
+      return '<circle class="tree-light" cx="' + p[0] + '" cy="' + p[1] + '" r="3.2" fill="' + c +
+             '" style="color:' + c + ';animation-duration:' + dur + 's;animation-delay:-' + delay + 's"/>';
+    }).join('');
+  }
+
+  var SVG =
+    '<svg viewBox="0 0 100 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      // batang
+      '<rect x="42" y="106" width="16" height="16" rx="2" fill="#6d4c2a"/>' +
+      // tiga tingkat daun
+      '<polygon points="50,52 6,108 94,108" fill="#146b29"/>' +
+      '<polygon points="50,32 14,82 86,82" fill="#1b8a3a"/>' +
+      '<polygon points="50,14 24,56 76,56" fill="#22a045"/>' +
+      // salju di ujung tiap tingkat
+      '<path d="M50 14 L40 30 Q45 27 50 31 Q55 27 60 30 Z" fill="#fff"/>' +
+      '<path d="M50 32 L33 56 Q40 52 45 57 Q50 52 55 57 Q60 52 67 56 Z" fill="#fff"/>' +
+      '<path d="M50 52 L24 84 Q31 80 37 85 Q44 80 50 85 Q56 80 63 85 Q69 80 76 84 Z" fill="#fff" opacity=".95"/>' +
+      // bintang
+      '<polygon class="tree-star" points="50,2 52.6,8.4 59.5,8.9 54.2,13.3 55.9,20 50,16.4 44.1,20 45.8,13.3 40.5,8.9 47.4,8.4" fill="#ffd740"/>' +
+      // lampu kedap-kedip
+      lights() +
+      // dua kado kecil di bawah pohon
+      '<rect x="8" y="112" width="15" height="11" rx="1.5" fill="#d32f2f"/><rect x="14" y="112" width="3" height="11" fill="#ffca28"/>' +
+      '<rect x="76" y="114" width="13" height="9" rx="1.5" fill="#1976d2"/><rect x="81" y="114" width="3" height="9" fill="#fff59d"/>' +
+    '</svg>';
+
+  function run() {
+    document.querySelectorAll('.xmas-tree').forEach(function (n) { n.remove(); });
+    var wrap = document.querySelector('.snow-ridge-wrap');
+    if (!wrap) return;
+    var tree = document.createElement('div');
+    tree.className = 'xmas-tree';
+    tree.setAttribute('aria-hidden', 'true');
+    tree.innerHTML = SVG;
+    wrap.appendChild(tree);
+  }
+
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run);
+})();
+</script>
 
 </body>
 <script>
