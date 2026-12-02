@@ -745,84 +745,71 @@ document.querySelectorAll('.co-toggle').forEach(function (b) {
 })();
 </script>
 <!-- ============================================================
-  SANTA ADD-ON - Santa gendut melambai di dalam kereta, membawa banyak kado,
-  duduk di sisi KANAN gundukan salju antara About Me dan Skills.
+  SANTA ADD-ON (versi ringkas) - Santa gendut melambai di dalam kereta kecil
+  membawa satu karung, duduk di SISI KANAN gundukan salju antara
+  About Me dan Skills.
   CARA PASANG: tempel blok <script> ini di atas </body>,
-  SETELAH script snow-addon. Tidak perlu mengubah yang lain.
+  SETELAH script snow-addon. Kalau versi Santa lama sudah terpasang,
+  hapus blok lamanya dulu (jangan sampai muncul dobel).
 ============================================================ -->
 <script>
 (function () {
   var css =
-    '.snow-santa-gap{height:90px}' +
+    '.snow-santa-gap{height:80px}' +
     '.santa-rig{position:absolute;right:4%;bottom:14px;z-index:2;display:flex;align-items:flex-end;' +
       'transform-origin:100% 100%;pointer-events:none;user-select:none;' +
       'filter:drop-shadow(0 0 8px rgba(0,229,255,.35))}' +
-    '.santa-rig .deer{font-size:44px;line-height:1;letter-spacing:0;margin-bottom:14px;white-space:nowrap}' +
-    '.santa-rig .rope{width:22px;height:0;border-top:2px dashed #ffca28;margin-bottom:46px}' +
-    '.santa-rig svg{width:230px;height:130px;display:block;margin-left:-4px}' +
+    '.santa-rig .deer{font-size:34px;line-height:1;letter-spacing:0;margin-bottom:12px;white-space:nowrap}' +
+    '.santa-rig .rope{width:14px;height:0;border-top:2px dashed #ffca28;margin-bottom:38px}' +
+    '.santa-rig svg{width:160px;height:120px;display:block;margin-left:-3px}' +
     '.santa-rock{animation:santaRock 3.2s ease-in-out infinite}' +
     '@keyframes santaRock{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}' +
-    '.santa-wave{transform-origin:116px 60px;animation:santaWave 1s ease-in-out infinite alternate}' +
+    '.santa-wave{transform-origin:94px 54px;animation:santaWave 1s ease-in-out infinite alternate}' +
     '@keyframes santaWave{from{transform:rotate(-24deg)}to{transform:rotate(16deg)}}' +
-    '@media (max-width:760px){.santa-rig{transform:scale(.62);right:2%}.santa-rock{animation:none}}' +
+    '@media (max-width:760px){.santa-rig{transform:scale(.7);right:2%}.santa-rock{animation:none}}' +
     '@media (prefers-reduced-motion:reduce){.santa-rock,.santa-wave{animation:none}}' +
     'body.no-snow .santa-rig,body.no-snow .snow-santa-gap{display:none}';
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
 
-  function bow(cx, cy, c) {
-    return '<ellipse cx="' + (cx - 4.5) + '" cy="' + (cy - 2) + '" rx="5" ry="3" fill="' + c + '" transform="rotate(-20 ' + (cx - 4.5) + ' ' + (cy - 2) + ')"/>' +
-           '<ellipse cx="' + (cx + 4.5) + '" cy="' + (cy - 2) + '" rx="5" ry="3" fill="' + c + '" transform="rotate(20 ' + (cx + 4.5) + ' ' + (cy - 2) + ')"/>' +
-           '<circle cx="' + cx + '" cy="' + cy + '" r="2.4" fill="' + c + '"/>';
-  }
-  function gift(x, y, w, h, body, rib) {
-    var cx = x + w / 2;
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="' + body + '"/>' +
-           '<rect x="' + (cx - 3) + '" y="' + y + '" width="6" height="' + h + '" fill="' + rib + '"/>' +
-           '<rect x="' + x + '" y="' + (y + h * .35) + '" width="' + w + '" height="5" fill="' + rib + '"/>' +
-           bow(cx, y - 1, rib);
-  }
-
   var SVG =
-    '<svg viewBox="0 0 230 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      // kado menumpuk di belakang
-      gift(158, 60, 34, 30, '#1976d2', '#ffca28') +
-      gift(190, 72, 30, 18, '#388e3c', '#ef5350') +
-      gift(164, 34, 26, 26, '#8e24aa', '#ffee58') +
-      gift(134, 68, 24, 22, '#f57c00', '#fff59d') +
-      gift(196, 50, 20, 22, '#e91e63', '#ffffff') +
+    '<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      // karung di belakang Santa
+      '<path d="M112 100 Q102 76 113 60 Q125 52 137 60 Q148 76 138 100 Z" fill="#c8a46a" stroke="#9a7640" stroke-width="1.5"/>' +
+      '<path d="M113 60 Q111 49 119 50 Q125 44 131 50 Q139 49 137 60 Z" fill="#c8a46a" stroke="#9a7640" stroke-width="1.5"/>' +
+      '<rect x="114" y="57" width="22" height="4" rx="2" fill="#d32f2f"/>' +
+      '<path d="M117 74 Q125 80 134 74 M116 86 Q125 92 135 86" stroke="#9a7640" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>' +
       // badan Santa gendut
-      '<ellipse cx="90" cy="74" rx="37" ry="33" fill="#d32f2f"/>' +
-      '<ellipse cx="90" cy="76" rx="9" ry="24" fill="#fff"/>' +
-      '<circle cx="90" cy="66" r="2.6" fill="#8a8a8a"/><circle cx="90" cy="77" r="2.6" fill="#8a8a8a"/>' +
+      '<ellipse cx="70" cy="66" rx="32" ry="29" fill="#d32f2f"/>' +
+      '<ellipse cx="70" cy="68" rx="8" ry="21" fill="#fff"/>' +
+      '<circle cx="70" cy="60" r="2.4" fill="#8a8a8a"/><circle cx="70" cy="70" r="2.4" fill="#8a8a8a"/>' +
       // lengan kiri bertumpu di tepi kereta
-      '<path d="M60 62 Q50 76 62 87" stroke="#d32f2f" stroke-width="13" stroke-linecap="round" fill="none"/>' +
-      '<circle cx="62" cy="88" r="6.5" fill="#fff"/>' +
+      '<path d="M44 56 Q36 68 46 78" stroke="#d32f2f" stroke-width="12" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="46" cy="79" r="6" fill="#fff"/>' +
       // kepala
-      '<ellipse cx="90" cy="42" rx="17" ry="15" fill="#fff"/>' +
-      '<circle cx="90" cy="35" r="13" fill="#ffd7b5"/>' +
-      '<circle cx="84.5" cy="33" r="1.8" fill="#222"/><circle cx="95.5" cy="33" r="1.8" fill="#222"/>' +
-      '<circle cx="90" cy="37" r="3" fill="#ef8a80"/>' +
-      '<ellipse cx="90" cy="43" rx="9" ry="5" fill="#fff"/>' +
-      '<path d="M85 45 Q90 49 95 45" stroke="#c33" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="70" cy="36" rx="15" ry="13" fill="#fff"/>' +
+      '<circle cx="70" cy="30" r="11.5" fill="#ffd7b5"/>' +
+      '<circle cx="65.5" cy="28" r="1.7" fill="#222"/><circle cx="74.5" cy="28" r="1.7" fill="#222"/>' +
+      '<circle cx="70" cy="32" r="2.6" fill="#ef8a80"/>' +
+      '<ellipse cx="70" cy="37" rx="8" ry="4.5" fill="#fff"/>' +
+      '<path d="M66 39 Q70 43 74 39" stroke="#c33" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
       // topi
-      '<path d="M74 30 Q77 6 103 10 Q95 16 107 30 Z" fill="#d32f2f"/>' +
-      '<rect x="72" y="26" width="38" height="9" rx="4.5" fill="#fff"/>' +
-      '<circle cx="104" cy="10" r="5.5" fill="#fff"/>' +
+      '<path d="M56 26 Q59 5 81 9 Q74 14 84 26 Z" fill="#d32f2f"/>' +
+      '<rect x="54" y="22" width="34" height="8" rx="4" fill="#fff"/>' +
+      '<circle cx="82" cy="9" r="5" fill="#fff"/>' +
       // lengan kanan melambai
       '<g class="santa-wave">' +
-        '<path d="M116 60 L140 38" stroke="#d32f2f" stroke-width="13" stroke-linecap="round" fill="none"/>' +
-        '<circle cx="142" cy="36" r="7" fill="#fff"/>' +
+        '<path d="M94 54 L114 35" stroke="#d32f2f" stroke-width="12" stroke-linecap="round" fill="none"/>' +
+        '<circle cx="116" cy="33" r="6.5" fill="#fff"/>' +
       '</g>' +
-      // badan kereta (menutupi bagian bawah Santa dan kado)
-      '<path d="M30 88 H206 Q214 88 214 80 L216 98 Q214 112 196 112 H52 Q30 112 28 92 Z" fill="#b71c1c"/>' +
-      '<path d="M32 95 H212" stroke="#ffca28" stroke-width="3"/>' +
-      '<path d="M30 88 Q14 88 14 66" stroke="#ffca28" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-      '<circle cx="14" cy="64" r="4" fill="#ffca28"/>' +
-      // ski
-      '<path d="M10 122 H200 Q218 122 218 106" stroke="#ffca28" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-      '<path d="M64 112 V122 M152 112 V122" stroke="#ffca28" stroke-width="3"/>' +
+      // kereta kecil
+      '<path d="M22 80 H138 Q146 80 146 72 L148 90 Q146 102 132 102 H42 Q22 102 20 84 Z" fill="#b71c1c"/>' +
+      '<path d="M24 87 H146" stroke="#ffca28" stroke-width="2.6"/>' +
+      '<path d="M22 80 Q10 80 10 62" stroke="#ffca28" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="10" cy="60" r="3.5" fill="#ffca28"/>' +
+      '<path d="M6 112 H132 Q150 112 150 98" stroke="#ffca28" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M52 102 V112 M118 102 V112" stroke="#ffca28" stroke-width="2.6"/>' +
     '</svg>';
 
   function run() {
@@ -830,7 +817,6 @@ document.querySelectorAll('.co-toggle').forEach(function (b) {
     var wrap = document.querySelector('.snow-ridge-wrap');
     if (!wrap || !wrap.parentNode) return;
 
-    // ruang kosong di atas gundukan supaya Santa tidak menutupi teks About Me
     var gap = document.createElement('div');
     gap.className = 'snow-santa-gap';
     gap.setAttribute('aria-hidden', 'true');
@@ -847,6 +833,7 @@ document.querySelectorAll('.co-toggle').forEach(function (b) {
   else window.addEventListener('load', run);
 })();
 </script>
+
 
 </body>
 <script>
