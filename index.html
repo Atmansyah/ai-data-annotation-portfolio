@@ -142,17 +142,14 @@
 .co-imgs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #1c2a4a}
 </style>
 <!-- ============================================================
-  SNOW SNIPPET - salju turun + salju menumpuk di kartu
-  CARA PASANG:
-  1) Salin blok <style> ke dalam <head> (atau ke akhir file CSS).
-  2) Salin <button id="snowToggle">, <div id="snow-layer"> dan <script>
-     ke sebelum </body> di index.html.
-  Hapus setelah Natal: cukup hapus kedua bagian tersebut.
+  SNOW SNIPPET v2 - salju turun + salju menumpuk di kartu + bingkai foto
+  GANTI versi sebelumnya (hapus blok lama, lalu tempel yang ini):
+  1) Blok <style> -> di atas </head>
+  2) Tombol + layer + <script> -> di atas </body>
 ============================================================ -->
 
 <!-- 1) CSS -->
 <style>
-  /* Salju turun: layer tetap, tidak menghalangi klik */
   #snow-layer {
     position: fixed; inset: 0; z-index: 50;
     pointer-events: none; overflow: hidden;
@@ -168,18 +165,23 @@
     to { transform: translate3d(var(--drift, 30px), 105vh, 0); }
   }
 
-  /* Salju menumpuk di atas setiap kartu */
-  .snow-cap { position: relative; }
-  .snow-cap::before {
-    content: ""; position: absolute; z-index: 3;
-    left: -2px; right: -2px; top: -6px; height: 18px;
+  /* Salju menumpuk di atas kartu */
+  .snow-cap-el {
+    position: absolute; z-index: 5; pointer-events: none;
+    left: -2px; right: -2px; top: -7px; height: 18px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath d='M0 0H60V8Q55 16 48 9Q42 4 36 10Q30 17 24 9Q18 3 12 10Q6 15 0 8Z' fill='white'/%3E%3C/svg%3E") repeat-x left top / 60px 18px;
     filter: drop-shadow(0 2px 3px rgba(0, 229, 255, .35));
-    pointer-events: none;
   }
-  body.no-snow .snow-cap::before { display: none; }
 
-  /* Tombol matikan salju */
+  /* Salju di bingkai foto */
+  .snow-photo {
+    position: absolute; z-index: 6; pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 229, 255, .45));
+  }
+
+  body.no-snow .snow-cap-el,
+  body.no-snow .snow-photo { display: none; }
+
   #snowToggle {
     position: fixed; left: 16px; bottom: 16px; z-index: 60;
     padding: 8px 14px; border-radius: 999px; cursor: pointer;
@@ -192,7 +194,7 @@
   }
 </style>
 
-<!-- 2) Tombol + layer salju -->
+<!-- 2) Tombol + layer salju + script -->
 <button id="snowToggle" type="button" aria-pressed="true">❄ Snow: ON</button>
 <div id="snow-layer" aria-hidden="true"></div>
 
@@ -200,10 +202,11 @@
 (function () {
   var layer = document.getElementById('snow-layer');
   var btn = document.getElementById('snowToggle');
-  var COUNT = window.innerWidth < 600 ? 25 : 45;   // ringan di HP
+  var COUNT = window.innerWidth < 600 ? 25 : 45;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var on = !reduce;
 
+  /* ---------- salju turun ---------- */
   function build() {
     layer.innerHTML = '';
     for (var i = 0; i < COUNT; i++) {
@@ -219,15 +222,66 @@
     }
   }
 
-  // Salju menumpuk: otomatis dipasang di elemen mirip kartu.
-  // Kalau ada kartu yang terlewat, tambahkan nama class-nya di sini.
-  var CARD_SELECTOR = '[class*="card"], article, [class*="cert"], [class*="project"], [class*="skill"], [class*="exp"]';
-  document.querySelectorAll(CARD_SELECTOR).forEach(function (el) {
-    if (el.parentElement && el.parentElement.closest('.snow-cap')) return; // lewati kartu di dalam kartu
-    if (el.matches('section, nav, header, footer, body, button, a')) return;
-    if (el.offsetWidth < 120 || el.offsetHeight < 60) return;
-    el.classList.add('snow-cap');
-  });
+  /* ---------- salju menumpuk di kartu (deteksi otomatis dari tampilan) ---------- */
+  function isCard(el) {
+    if (el.closest('header, nav, #snow-layer, #snowToggle')) return false;
+    var w = el.offsetWidth, h = el.offsetHeight;
+    if (w < 150 || h < 70 || w > 760 || h > 760) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'inline') return false;
+    var radius = parseFloat(cs.borderTopLeftRadius) || 0;
+    var hasBorder = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none';
+    var bg = cs.backgroundColor;
+    var hasBg = bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)';
+    if (radius >= 50 && Math.abs(w - h) < 6) return false;      // lingkaran = bingkai foto
+    return (hasBorder && radius >= 3) || (hasBg && radius >= 8);
+  }
+  function addCaps() {
+    document.querySelectorAll('.snow-cap-el').forEach(function (n) { n.remove(); });
+    var marked = [];
+    document.querySelectorAll('main div, main article, main li, main a, section div, section article, section li, section a')
+      .forEach(function (el) {
+        if (marked.some(function (m) { return m.contains(el); })) return; // lewati kartu di dalam kartu
+        if (!isCard(el)) return;
+        marked.push(el);
+        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+        var cap = document.createElement('span');
+        cap.className = 'snow-cap-el';
+        cap.setAttribute('aria-hidden', 'true');
+        el.insertBefore(cap, el.firstChild);
+      });
+  }
+
+  /* ---------- salju di bingkai foto ---------- */
+  function photoArc() {
+    document.querySelectorAll('.snow-photo').forEach(function (n) { n.remove(); });
+    var img = document.querySelector('img[src*="profile"]') || document.querySelector('.hero img, header ~ * img');
+    if (!img) return;
+    // cari elemen lingkaran: gambar itu sendiri atau induk terdekat yang bulat
+    var circle = img, p = img;
+    for (var i = 0; i < 3 && p; i++, p = p.parentElement) {
+      if (p && parseFloat(getComputedStyle(p).borderTopLeftRadius) >= p.offsetWidth / 2 - 2) { circle = p; break; }
+    }
+    var host = circle.parentElement;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    var pad = 6;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">' +
+      '<path d="M8.5 22 A51 51 0 0 1 91.5 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>' +
+      [[14,15,6],[26,8,6.5],[38,4,5.5],[50,2.5,7],[62,4,5.5],[74,8,6.5],[86,15,6]]
+        .map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="#fff"/>'; }).join('') +
+      '<circle cx="9" cy="30" r="3" fill="#fff"/><circle cx="91" cy="30" r="3" fill="#fff"/></svg>';
+    var el = document.createElement('div');
+    el.className = 'snow-photo';
+    el.setAttribute('aria-hidden', 'true');
+    el.style.left = (circle.offsetLeft - pad) + 'px';
+    el.style.top = (circle.offsetTop - pad) + 'px';
+    el.style.width = (circle.offsetWidth + pad * 2) + 'px';
+    el.style.height = (circle.offsetHeight + pad * 2) + 'px';
+    el.innerHTML = svg;
+    host.appendChild(el);
+  }
+
+  function decorate() { addCaps(); photoArc(); }
 
   function render() {
     document.body.classList.toggle('no-snow', !on);
@@ -237,9 +291,14 @@
     if (on && !layer.children.length) build();
   }
   btn.addEventListener('click', function () { on = !on; render(); });
+
   render();
+  if (document.readyState === 'complete') decorate();
+  else window.addEventListener('load', decorate);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(photoArc, 200); });
 })();
 </script>
+
 
 </head>
 <body>
