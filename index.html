@@ -988,6 +988,27 @@ document.addEventListener('click', function (e) {
   b.setAttribute('aria-pressed', String(!off));
 }, true);
 </script>
+  <script>
+window.addEventListener('load', function () {
+  var s = document.getElementById('snowToggle');
+  var m = document.getElementById('musicBtn');
+  if (!s || !m) return;
+
+  function match() {
+    var c = getComputedStyle(s);
+    ['fontSize', 'fontFamily', 'fontWeight', 'lineHeight', 'letterSpacing',
+     'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+     'borderRadius', 'borderTopWidth', 'boxSizing'
+    ].forEach(function (p) { m.style[p] = c[p]; });
+    m.style.height = c.height;
+    m.style.bottom = c.bottom;
+    m.style.left = (s.getBoundingClientRect().right + 18) + 'px';
+  }
+
+  match();
+  window.addEventListener('resize', match);
+});
+</script>
 </body>
 <script>
 const dict = {
