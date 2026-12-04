@@ -977,17 +977,19 @@ document.querySelectorAll('.co-toggle').forEach(function (b) {
 </style>
 
 <script>
-(function () {
-  var btn = document.getElementById('snowToggle');
-  if (!btn) return;
-  function sync() {
-    var off = /OFF/i.test(btn.textContent);
+window.addEventListener('load', function () {
+  var old = document.getElementById('snowToggle');
+  if (!old) return;
+  var btn = old.cloneNode(true);          // salin tombol tanpa script lamanya
+  old.parentNode.replaceChild(btn, old);  // ganti tombol lama
+  var off = false;
+  btn.addEventListener('click', function () {
+    off = !off;
     document.body.classList.toggle('snow-off', off);
-  }
-  btn.addEventListener('click', function () { setTimeout(sync, 50); });
-  new MutationObserver(sync).observe(btn, { childList: true, characterData: true, subtree: true, attributes: true });
-  sync();
-})();
+    btn.textContent = off ? '❄ Snow: OFF' : '❄ Snow: ON';
+    btn.setAttribute('aria-pressed', String(!off));
+  });
+});
 </script>
 </body>
 <script>
