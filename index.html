@@ -971,6 +971,24 @@ document.querySelectorAll('.co-toggle').forEach(function (b) {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Ccircle cx='30' cy='58' r='20' fill='white'/%3E%3Ccircle cx='30' cy='24' r='14' fill='white'/%3E%3Ccircle cx='25' cy='21' r='1.8' fill='%23222'/%3E%3Ccircle cx='35' cy='21' r='1.8' fill='%23222'/%3E%3Cpolygon points='30,25 43,28 30,30' fill='%23ff8a00'/%3E%3Crect x='15' y='35' width='30' height='6' rx='3' fill='%23e53935'/%3E%3Ccircle cx='30' cy='52' r='2' fill='%23222'/%3E%3Ccircle cx='30' cy='60' r='2' fill='%23222'/%3E%3Ccircle cx='30' cy='68' r='2' fill='%23222'/%3E%3C/svg%3E") no-repeat center / contain;
   }
 </style>
+  <style>
+  body.snow-off #snow-layer { display: none !important; }
+  body.snow-off .box.cert.snowman-card::after { display: none !important; }
+</style>
+
+<script>
+(function () {
+  var btn = document.getElementById('snowToggle');
+  if (!btn) return;
+  function sync() {
+    var off = /OFF/i.test(btn.textContent);
+    document.body.classList.toggle('snow-off', off);
+  }
+  btn.addEventListener('click', function () { setTimeout(sync, 50); });
+  new MutationObserver(sync).observe(btn, { childList: true, characterData: true, subtree: true, attributes: true });
+  sync();
+})();
+</script>
 </body>
 <script>
 const dict = {
