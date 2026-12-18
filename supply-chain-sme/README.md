@@ -1,4 +1,5 @@
 # Subject Matter Expert (SME) | Supply Chain & Procurement
+![Supply Chain & Procurement SME](supply-chain-sme-card.png)
 
 **AI Training Data Project · Freelance · Remote**
 
