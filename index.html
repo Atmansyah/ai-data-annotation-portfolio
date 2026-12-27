@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atmansyah Lubis | AI Trainer</title>
+<title>AT Mansyah Lubis | AI Data Annotator &amp; Video Quality Reviewer</title>
 <meta name="description" content="Portfolio of Atmansyah Lubis, AI Trainer based in Bekasi, Indonesia. AI data annotation, AI evaluation, robotics motion capture, LiDAR and video annotation, and 15 years of warehouse operations.">
 <meta property="og:title" content="Atmansyah Lubis | AI Data Annotator &amp; AI Trainer">
 <meta property="og:description" content="AI Annotation, AI Evaluation, Robotics, and Video Annotation. Open to Remote Work.">
@@ -141,165 +141,8 @@
 .co-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 .co-imgs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #1c2a4a}
 </style>
-<!-- ============================================================
-  SNOW SNIPPET v2 - salju turun + salju menumpuk di kartu + bingkai foto
-  GANTI versi sebelumnya (hapus blok lama, lalu tempel yang ini):
-  1) Blok <style> -> di atas </head>
-  2) Tombol + layer + <script> -> di atas </body>
-============================================================ -->
-
-<!-- 1) CSS -->
-<style>
-  #snow-layer {
-    position: fixed; inset: 0; z-index: 50;
-    pointer-events: none; overflow: hidden;
-  }
-  .flake {
-    position: absolute; top: -10px;
-    color: #e8f9ff; opacity: .85;
-    text-shadow: 0 0 6px rgba(0, 229, 255, .6);
-    will-change: transform;
-    animation: fall linear infinite;
-  }
-  @keyframes fall {
-    to { transform: translate3d(var(--drift, 30px), 105vh, 0); }
-  }
-
-  /* Salju menumpuk di atas kartu */
-  .snow-cap-el {
-    position: absolute; z-index: 5; pointer-events: none;
-    left: -2px; right: -2px; top: -7px; height: 18px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath d='M0 0H60V8Q55 16 48 9Q42 4 36 10Q30 17 24 9Q18 3 12 10Q6 15 0 8Z' fill='white'/%3E%3C/svg%3E") repeat-x left top / 60px 18px;
-    filter: drop-shadow(0 2px 3px rgba(0, 229, 255, .35));
-  }
-
-  /* Salju di bingkai foto */
-  .snow-photo {
-    position: absolute; z-index: 6; pointer-events: none;
-    filter: drop-shadow(0 2px 4px rgba(0, 229, 255, .45));
-  }
-
-  body.no-snow .snow-cap-el,
-  body.no-snow .snow-photo { display: none; }
-
-  #snowToggle {
-    position: fixed; left: 16px; bottom: 16px; z-index: 60;
-    padding: 8px 14px; border-radius: 999px; cursor: pointer;
-    background: rgba(0, 10, 25, .8); color: #00e5ff;
-    border: 1px solid #00e5ff; font: 600 13px/1 inherit;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .flake { animation: none; }
-  }
-</style>
-
-<!-- 2) Tombol + layer salju + script -->
-<button id="snowToggle" type="button" aria-pressed="true">❄ Snow: ON</button>
-<div id="snow-layer" aria-hidden="true"></div>
-
-<script>
-(function () {
-  var layer = document.getElementById('snow-layer');
-  var btn = document.getElementById('snowToggle');
-  var COUNT = window.innerWidth < 600 ? 25 : 45;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var on = !reduce;
-
-  /* ---------- salju turun ---------- */
-  function build() {
-    layer.innerHTML = '';
-    for (var i = 0; i < COUNT; i++) {
-      var f = document.createElement('span');
-      f.className = 'flake';
-      f.textContent = Math.random() > .5 ? '❄' : '•';
-      f.style.left = Math.random() * 100 + 'vw';
-      f.style.fontSize = (8 + Math.random() * 12) + 'px';
-      f.style.animationDuration = (8 + Math.random() * 10) + 's';
-      f.style.animationDelay = (-Math.random() * 15) + 's';
-      f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
-      layer.appendChild(f);
-    }
-  }
-
-  /* ---------- salju menumpuk di kartu (deteksi otomatis dari tampilan) ---------- */
-  function isCard(el) {
-    if (el.closest('header, nav, #snow-layer, #snowToggle')) return false;
-    var w = el.offsetWidth, h = el.offsetHeight;
-    if (w < 150 || h < 70 || w > 760 || h > 760) return false;
-    var cs = getComputedStyle(el);
-    if (cs.display === 'inline') return false;
-    var radius = parseFloat(cs.borderTopLeftRadius) || 0;
-    var hasBorder = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== 'none';
-    var bg = cs.backgroundColor;
-    var hasBg = bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)';
-    if (radius >= 50 && Math.abs(w - h) < 6) return false;      // lingkaran = bingkai foto
-    return (hasBorder && radius >= 3) || (hasBg && radius >= 8);
-  }
-  function addCaps() {
-    document.querySelectorAll('.snow-cap-el').forEach(function (n) { n.remove(); });
-    var marked = [];
-    document.querySelectorAll('main div, main article, main li, main a, section div, section article, section li, section a')
-      .forEach(function (el) {
-        if (marked.some(function (m) { return m.contains(el); })) return; // lewati kartu di dalam kartu
-        if (!isCard(el)) return;
-        marked.push(el);
-        if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-        var cap = document.createElement('span');
-        cap.className = 'snow-cap-el';
-        cap.setAttribute('aria-hidden', 'true');
-        el.insertBefore(cap, el.firstChild);
-      });
-  }
-
-  /* ---------- salju di bingkai foto ---------- */
-  function photoArc() {
-    document.querySelectorAll('.snow-photo').forEach(function (n) { n.remove(); });
-    var img = document.querySelector('img[src*="profile"]') || document.querySelector('.hero img, header ~ * img');
-    if (!img) return;
-    // cari elemen lingkaran: gambar itu sendiri atau induk terdekat yang bulat
-    var circle = img, p = img;
-    for (var i = 0; i < 3 && p; i++, p = p.parentElement) {
-      if (p && parseFloat(getComputedStyle(p).borderTopLeftRadius) >= p.offsetWidth / 2 - 2) { circle = p; break; }
-    }
-    var host = circle.parentElement;
-    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    var pad = 6;
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">' +
-      '<path d="M8.5 22 A51 51 0 0 1 91.5 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>' +
-      [[14,15,6],[26,8,6.5],[38,4,5.5],[50,2.5,7],[62,4,5.5],[74,8,6.5],[86,15,6]]
-        .map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="#fff"/>'; }).join('') +
-      '<circle cx="9" cy="30" r="3" fill="#fff"/><circle cx="91" cy="30" r="3" fill="#fff"/></svg>';
-    var el = document.createElement('div');
-    el.className = 'snow-photo';
-    el.setAttribute('aria-hidden', 'true');
-    el.style.left = (circle.offsetLeft - pad) + 'px';
-    el.style.top = (circle.offsetTop - pad) + 'px';
-    el.style.width = (circle.offsetWidth + pad * 2) + 'px';
-    el.style.height = (circle.offsetHeight + pad * 2) + 'px';
-    el.innerHTML = svg;
-    host.appendChild(el);
-  }
-
-  function decorate() { addCaps(); photoArc(); }
-
-  function render() {
-    document.body.classList.toggle('no-snow', !on);
-    layer.style.display = on ? 'block' : 'none';
-    btn.textContent = on ? '❄ Snow: ON' : '❄ Snow: OFF';
-    btn.setAttribute('aria-pressed', on);
-    if (on && !layer.children.length) build();
-  }
-  btn.addEventListener('click', function () { on = !on; render(); });
-
-  render();
-  if (document.readyState === 'complete') decorate();
-  else window.addEventListener('load', decorate);
-  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(photoArc, 200); });
-})();
-</script>
-
-
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="redesign.css">
 </head>
 <body>
 
@@ -365,14 +208,14 @@
 })();
 </script>
     <nav aria-label="Main">
-      <ul>
-        <li><a href="#home" data-i18n="nav_home">Home</a></li>
-        <li><a href="#about" data-i18n="nav_about">About Me</a></li>
-        <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
-        <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
-        <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
-        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-      </ul>
+      <ul><li><a href="#home" data-i18n="nav_home">Home</a></li>
+<li><a href="#about" data-i18n="nav_about">About Me</a></li>
+<li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+<li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+<li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+<li><a href="#certifications" data-i18n="nav_certifications">Certifications</a></li>
+<li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+</ul>
     </nav>
   </div>
 </header>
@@ -380,12 +223,13 @@
 <main>
 
   <div class="hero" id="home">
+<canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
-        <p class="name">Atmansyah Lubis <span role="img" aria-label="Bendera Indonesia" style="display:inline-block;width:22px;height:15px;margin-left:8px;vertical-align:-2px;border-radius:2px;background:linear-gradient(to bottom,#e70011 50%,#ffffff 50%);box-shadow:0 0 0 1px rgba(255,255,255,0.25);"></span></p>
-        <h1><span class="type">AI Trainer</span></h1>
+        <h1>AT Mansyah Lubis</h1>
+<p class="role">AI Data Annotator &amp; Video Quality Reviewer</p>
         <p class="loc" data-i18n="hero_loc">Bekasi, West Java, Indonesia &middot; Open to remote work</p>
-        <p class="lead" data-i18n="hero_desc">I label and evaluate data for AI projects. I combine annotation work with 15 years of warehouse operations experience, where accuracy, clear rules, and consistent process matter every day.</p>
+        <p class="lead" data-i18n="hero_desc">Building reliable AI systems through precision data annotation, quality evaluation, and human-centered AI data workflows.</p>
         <div class="btns">
           <a class="btn p" href="#contact" data-i18n="btn_contact">Contact Me</a>
           <a class="btn s" href="CV-Atmansyah-DES.pdf" download data-i18n="btn_cv">Download CV</a>
@@ -395,9 +239,9 @@
   <button type="button" class="btn s" data-lang="id">Indonesia</button>
 </div>
       </div>
-      <div class="frame">
-  <img src="profile.jpeg" alt="Portrait of Atmansyah Lubis">
-</div>
+      <div class="bbox"><div class="frame">
+  <img src="profile.jpeg" alt="Portrait of Atmansyah Lubis" width="340" height="340">
+</div><span aria-hidden="true">person · human verified</span></div>
     </div>
   </div>
 
@@ -420,7 +264,27 @@
     </div>
   </section>
 
-  <section id="skills" class="alt">
+  <section id="experience">
+    <div class="wrap">
+      <h2 data-i18n="exp_title">Work Experience</h2> 
+      <p class="sub" data-i18n="exp_sub">Operations experience that shapes how I approach data work.</p>
+      <div>
+        <div class="job"><h3>Egocentric Video Quality Reviewer</h3></div>
+<div class="job"><h3>AI Data Projects</h3></div>
+<div class="job"><h3>Floor Plan Annotation and LiDAR Annotation</h3></div>
+<div class="job"><h3>Robotic Motion Capture Evaluation</h3></div>
+<div class="job"><h3>AI Video Annotation</h3></div>
+<div class="job">
+          <h3>Warehouse Supervisor</h3>
+         <span class="org"><a href="pt-sundaya-indonesia.html">PT Sundaya Indonesia</a> | <a href="pt-makanan-sehat-nusantara.html">PT Makanan Sehat Nusantara</a></span>
+          <p data-i18n="exp_d">15 years of warehouse operations experience.</p> 
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
     <div class="wrap">
      <h2 data-i18n="skills_title">Skills</h2>
 <p class="sub" data-i18n="skills_sub">What I can contribute to your project.</p>
@@ -433,6 +297,83 @@
        </div>
       </div>
       </section>
+
+  <section id="projects">
+    <div class="wrap">
+     <h2 data-i18n="proj_title">Project Portfolio</h2>
+     <p class="sub" data-i18n="proj_sub">Examples of my work, without naming clients. Each card links to my GitHub portfolio.</p>
+      <div class="grid g2">
+
+        <article class="box proj">
+          <div class="shot">LiDAR Point Cloud Annotation – Parking Lot<img src="thumbs/lidar.webp" alt="LiDAR point cloud of a parking lot" width="960" height="415" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>LiDAR Point Cloud Annotation – Parking Lot</h3>
+            <p data-i18n="pj1_d">3D object identification, vehicle detection, and point cloud annotation.</p>
+            <div class="tags"><span class="tag">LiDAR</span><span class="tag">3D</span><span class="tag">Point Cloud</span></div>
+            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/lidar-point-cloud-parking-lot-annotation" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="box proj">
+          <div class="shot">3D Bounding Box Annotation<img src="thumbs/box3d.webp" alt="3D bounding box annotation" width="960" height="540" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>3D Bounding Box Annotation</h3>
+            <p data-i18n="pj2_d">3D object localization, bounding box placement, and spatial labeling.</p>
+            <div class="tags"><span class="tag">3D</span><span class="tag">Bounding Box</span><span class="tag">Spatial Labeling</span></div>
+            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/3d-bounding-box-annotation" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="box proj">
+          <div class="shot">First-Person Video Annotation<img src="thumbs/ego.webp" alt="Egocentric video annotation" width="960" height="540" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>First-Person Video Annotation</h3>
+            <p data-i18n="pj3_d">Human activity recognition, object interaction, and movement annotation.</p>
+            <div class="tags"><span class="tag">Video</span><span class="tag">Egocentric</span><span class="tag">Human Activity</span></div>
+            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/video-annotation" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+<article class="box proj">
+  <div class="shot">Supply Chain &amp; Procurement SME<img src="thumbs/sme.webp" alt="Supply chain task design" width="960" height="540" loading="lazy" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Supply Chain &amp; Procurement SME</h3>
+    <p data-i18n="pjsme_d">Designing warehouse and procurement tasks, reference answers, and evaluation criteria for AI training.</p>
+    <div class="tags"><span class="tag">SME</span><span class="tag">Task Design</span><span class="tag">AI Evaluation</span><span class="tag">Procurement</span></div>
+    <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/supply-chain-sme" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+</article>
+        <article class="box proj">
+  <div class="shot">First-Person Video Review<img src="thumbs/review.webp" alt="Video quality review" width="960" height="540" loading="lazy" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>First-Person Video Review</h3>
+    <p data-i18n="pjrev_d">Quality review of egocentric videos, flagging camera, content, and task violations.</p>
+    <div class="tags"><span class="tag">Video Review</span><span class="tag">Quality Assurance</span><span class="tag">Egocentric</span><span class="tag">Flag Classification</span></div>
+    <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/video-review-quality-assurance" target="_blank" rel="noopener">View on GitHub</a>
+  </div>
+</article>
+        <article class="box proj">
+          <div class="shot">Robotics Motion Capture<img src="thumbs/mocap.webp" alt="Motion capture sample" width="960" height="540" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Robotics Motion Capture</h3>
+            <p data-i18n="pj4_d">Human motion tracking, movement annotation, and activity description.</p>
+            <div class="tags"><span class="tag">Robotics</span><span class="tag">Motion Capture</span></div>
+            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/robotics-motion-capture" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </article>
+
+        <article class="box proj">
+          <div class="shot">Floor Plan Annotation<img src="thumbs/floor.webp" alt="Floor plan polygon annotation" width="960" height="736" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <h3>Floor Plan Annotation</h3>
+            <p data-i18n="pj5_d">Room identification, object labeling, and spatial layout annotation.</p>
+            <div class="tags"><span class="tag">Floor Plan</span><span class="tag">Spatial Layout</span></div>
+            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/plan-floor-annotation" target="_blank" rel="noopener" data-i18n="view_gh">View on GitHub</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
 
   <section id="certifications">
     <div class="wrap">
@@ -451,7 +392,7 @@
   <p style="font-size:.85rem;margin:6px 0 14px;color:#9fb0cf;">Credential ID: <span style="font-family:monospace;color:#00e5ff;">JW-2026-BAB07D19</span></p>
   <a class="more" href="https://platform.corpshore.ai/api/certificate/JW-2026-BAB07D19" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Data Annotation and Labelling Skill Assessment on Corpshore AI">View Certificate ↗</a>
 </div>
-       <div class="box cert snowman-card">
+       <div class="box cert">
   <h3>Linguistic AI Certification Training</h3>
   <p class="issuer" data-i18n="by_rws">Issued by RWS</p>
   <p style="font-size:.85rem;margin:6px 0 14px;color:#9fb0cf;">Credential ID: N/A</p>
@@ -490,98 +431,6 @@
     </div>
   </section>
 
-  <section id="projects">
-    <div class="wrap">
-     <h2 data-i18n="proj_title">Project Portfolio</h2>
-     <p class="sub" data-i18n="proj_sub">Examples of my work, without naming clients. Each card links to my GitHub portfolio.</p>
-      <div class="grid g2">
-
-        <article class="box proj">
-          <div class="shot">LiDAR Point Cloud Annotation – Parking Lot<img src="images/lidar-parking-lot.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div class="body">
-            <h3>LiDAR Point Cloud Annotation – Parking Lot</h3>
-            <p data-i18n="pj1_d">3D object identification, vehicle detection, and point cloud annotation.</p>
-            <div class="tags"><span class="tag">LiDAR</span><span class="tag">3D</span><span class="tag">Point Cloud</span></div>
-            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/lidar-point-cloud-parking-lot-annotation" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </article>
-
-        <article class="box proj">
-          <div class="shot">3D Bounding Box Annotation<img src="images/3d-bounding-box.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div class="body">
-            <h3>3D Bounding Box Annotation</h3>
-            <p data-i18n="pj2_d">3D object localization, bounding box placement, and spatial labeling.</p>
-            <div class="tags"><span class="tag">3D</span><span class="tag">Bounding Box</span><span class="tag">Spatial Labeling</span></div>
-            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/3d-bounding-box-annotation" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </article>
-
-        <article class="box proj">
-          <div class="shot">First-Person Video Annotation<img src="https://raw.githubusercontent.com/Atmansyah/ai-data-annotation-portfolio/main/egocentric_annotation_demo.png" alt="Egocentric video annotation demo" loading="lazy" onerror="this.remove()"></div>
-          <div class="body">
-            <h3>First-Person Video Annotation</h3>
-            <p data-i18n="pj3_d">Human activity recognition, object interaction, and movement annotation.</p>
-            <div class="tags"><span class="tag">Video</span><span class="tag">Egocentric</span><span class="tag">Human Activity</span></div>
-            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/video-annotation" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </article>
-<article class="box proj">
-  <div class="shot">Supply Chain &amp; Procurement SME<img src="https://raw.githubusercontent.com/Atmansyah/ai-data-annotation-portfolio/main/supply-chain-sme/supply-chain-sme-card.png" alt="" loading="lazy" onerror="this.remove()"></div>
-  <div class="body">
-    <h3>Supply Chain &amp; Procurement SME</h3>
-    <p data-i18n="pjsme_d">Designing warehouse and procurement tasks, reference answers, and evaluation criteria for AI training.</p>
-    <div class="tags"><span class="tag">SME</span><span class="tag">Task Design</span><span class="tag">AI Evaluation</span><span class="tag">Procurement</span></div>
-    <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/supply-chain-sme" target="_blank" rel="noopener">View on GitHub</a>
-  </div>
-</article>
-        <article class="box proj">
-  <div class="shot">First-Person Video Review<img src="https://raw.githubusercontent.com/Atmansyah/ai-data-annotation-portfolio/main/video-review-quality-assurance/video-review-card.png" alt="" loading="lazy" onerror="this.remove()"></div>
-  <div class="body">
-    <h3>First-Person Video Review</h3>
-    <p data-i18n="pjrev_d">Quality review of egocentric videos, flagging camera, content, and task violations.</p>
-    <div class="tags"><span class="tag">Video Review</span><span class="tag">Quality Assurance</span><span class="tag">Egocentric</span><span class="tag">Flag Classification</span></div>
-    <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/video-review-quality-assurance" target="_blank" rel="noopener">View on GitHub</a>
-  </div>
-</article>
-        <article class="box proj">
-          <div class="shot">Robotics Motion Capture<img src="images/motion-capture.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div class="body">
-            <h3>Robotics Motion Capture</h3>
-            <p data-i18n="pj4_d">Human motion tracking, movement annotation, and activity description.</p>
-            <div class="tags"><span class="tag">Robotics</span><span class="tag">Motion Capture</span></div>
-            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/robotics-motion-capture" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </article>
-
-        <article class="box proj">
-          <div class="shot">Floor Plan Annotation<img src="images/floor-plan.png" alt="" loading="lazy" onerror="this.remove()"></div>
-          <div class="body">
-            <h3>Floor Plan Annotation</h3>
-            <p data-i18n="pj5_d">Room identification, object labeling, and spatial layout annotation.</p>
-            <div class="tags"><span class="tag">Floor Plan</span><span class="tag">Spatial Layout</span></div>
-            <a class="more" href="https://github.com/Atmansyah/ai-data-annotation-portfolio/tree/main/plan-floor-annotation" target="_blank" rel="noopener" data-i18n="view_gh">View on GitHub</a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" class="alt">
-    <div class="wrap">
-      <h2 data-i18n="exp_title">Work Experience</h2> 
-      <p class="sub" data-i18n="exp_sub">Operations experience that shapes how I approach data work.</p>
-      <div>
-        <div class="job">
-          <h3>Warehouse Supervisor</h3>
-         <span class="org"><a href="pt-sundaya-indonesia.html">PT Sundaya Indonesia</a> | <a href="pt-makanan-sehat-nusantara.html">PT Makanan Sehat Nusantara</a></span>
-          <p data-i18n="exp_d">15 years of warehouse operations experience.</p> 
-          
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="contact" class="contact">
     <div class="wrap">
      <h2 data-i18n="contact_title">Contact</h2> 
@@ -598,6 +447,7 @@
 
 <footer>&copy; 2026 Atmansyah Lubis</footer>
 <script src="robot-peek.js" defer></script>
+<script src="redesign.js" defer></script>
   <script>
 document.querySelectorAll('.co-toggle').forEach(function (b) {
   b.addEventListener('click', function () {
@@ -607,327 +457,6 @@ document.querySelectorAll('.co-toggle').forEach(function (b) {
     b.setAttribute('aria-expanded', open);
   });
 });
-</script>
-<!-- ============================================================
-  SNOW SNIPPET - salju turun + salju menumpuk di kartu
-  CARA PASANG:
-  1) Salin blok <style> ke dalam <head> (atau ke akhir file CSS).
-  2) Salin <button id="snowToggle">, <div id="snow-layer"> dan <script>
-     ke sebelum </body> di index.html.
-  Hapus setelah Natal: cukup hapus kedua bagian tersebut.
-============================================================ -->
-
-<!-- 1) CSS -->
-<style>
-  /* Salju turun: layer tetap, tidak menghalangi klik */
-  #snow-layer {
-    position: fixed; inset: 0; z-index: 50;
-    pointer-events: none; overflow: hidden;
-  }
-  .flake {
-    position: absolute; top: -10px;
-    color: #e8f9ff; opacity: .85;
-    text-shadow: 0 0 6px rgba(0, 229, 255, .6);
-    will-change: transform;
-    animation: fall linear infinite;
-  }
-  @keyframes fall {
-    to { transform: translate3d(var(--drift, 30px), 105vh, 0); }
-  }
-
-  /* Salju menumpuk di atas setiap kartu */
-  .snow-cap { position: relative; }
-  .snow-cap::before {
-    content: ""; position: absolute; z-index: 3;
-    left: -2px; right: -2px; top: -6px; height: 18px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath d='M0 0H60V8Q55 16 48 9Q42 4 36 10Q30 17 24 9Q18 3 12 10Q6 15 0 8Z' fill='white'/%3E%3C/svg%3E") repeat-x left top / 60px 18px;
-    filter: drop-shadow(0 2px 3px rgba(0, 229, 255, .35));
-    pointer-events: none;
-  }
-  body.no-snow .snow-cap::before { display: none; }
-
-  /* Tombol matikan salju */
-  #snowToggle {
-    position: fixed; left: 16px; bottom: 16px; z-index: 60;
-    padding: 8px 14px; border-radius: 999px; cursor: pointer;
-    background: rgba(0, 10, 25, .8); color: #00e5ff;
-    border: 1px solid #00e5ff; font: 600 13px/1 inherit;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .flake { animation: none; }
-  }
-</style>
-
-<!-- 2) Tombol + layer salju -->
-<button id="snowToggle" type="button" aria-pressed="true">❄ Snow: ON</button>
-<div id="snow-layer" aria-hidden="true"></div>
-
-<script>
-(function () {
-  var layer = document.getElementById('snow-layer');
-  var btn = document.getElementById('snowToggle');
-  var COUNT = window.innerWidth < 600 ? 25 : 45;   // ringan di HP
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var on = !reduce;
-
-  function build() {
-    layer.innerHTML = '';
-    for (var i = 0; i < COUNT; i++) {
-      var f = document.createElement('span');
-      f.className = 'flake';
-      f.textContent = Math.random() > .5 ? '❄' : '•';
-      f.style.left = Math.random() * 100 + 'vw';
-      f.style.fontSize = (8 + Math.random() * 12) + 'px';
-      f.style.animationDuration = (8 + Math.random() * 10) + 's';
-      f.style.animationDelay = (-Math.random() * 15) + 's';
-      f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
-      layer.appendChild(f);
-    }
-  }
-
-  // Salju menumpuk: otomatis dipasang di elemen mirip kartu.
-  // Kalau ada kartu yang terlewat, tambahkan nama class-nya di sini.
-  var CARD_SELECTOR = '[class*="card"], article, [class*="cert"], [class*="project"], [class*="skill"], [class*="exp"]';
-  document.querySelectorAll(CARD_SELECTOR).forEach(function (el) {
-    if (el.parentElement && el.parentElement.closest('.snow-cap')) return; // lewati kartu di dalam kartu
-    if (el.matches('section, nav, header, footer, body, button, a')) return;
-    if (el.offsetWidth < 120 || el.offsetHeight < 60) return;
-    el.classList.add('snow-cap');
-  });
-
-  function render() {
-    document.body.classList.toggle('no-snow', !on);
-    layer.style.display = on ? 'block' : 'none';
-    btn.textContent = on ? '❄ Snow: ON' : '❄ Snow: OFF';
-    btn.setAttribute('aria-pressed', on);
-    if (on && !layer.children.length) build();
-  }
-  btn.addEventListener('click', function () { on = !on; render(); });
-  render();
-})();
-</script>
-<!-- ============================================================
-  SNOW ADD-ON - salju di tombol hero + gundukan salju di garis About/Skills
-  CARA PASANG: tempel blok <script> ini di atas </body>,
-  SETELAH script salju yang sudah ada. Tidak perlu mengubah yang lain.
-============================================================ -->
-<script>
-(function () {
-  var css =
-    '.snow-ridge-wrap{position:relative;height:0;z-index:5;pointer-events:none}' +
-    '.snow-ridge{position:absolute;left:0;right:0;bottom:-3px;height:28px;' +
-      'background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 90 26\'%3E%3Cpath d=\'M0 26V13Q10 3 22 9Q34 16 45 7Q56 1 68 9Q80 16 90 13V26Z\' fill=\'white\'/%3E%3C/svg%3E") repeat-x left bottom / 90px 28px;' +
-      'filter:drop-shadow(0 -2px 4px rgba(0,229,255,.35))}' +
-    '.snow-btn{position:relative}' +
-    '.snow-btn::before{content:"";position:absolute;z-index:3;left:-1px;right:-1px;top:-6px;height:12px;pointer-events:none;' +
-      'background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 60 16\'%3E%3Cpath d=\'M0 0H60V8Q55 16 48 9Q42 4 36 10Q30 17 24 9Q18 3 12 10Q6 15 0 8Z\' fill=\'white\'/%3E%3C/svg%3E") repeat-x left top / 40px 12px;' +
-      'filter:drop-shadow(0 1px 2px rgba(0,229,255,.35))}' +
-    'body.no-snow .snow-ridge-wrap,body.no-snow .snow-btn::before{display:none}';
-  var st = document.createElement('style');
-  st.textContent = css;
-  document.head.appendChild(st);
-
-  function findSkills() {
-    var s = document.getElementById('skills');
-    if (s) return s;
-    var heads = document.querySelectorAll('h1, h2, h3');
-    for (var i = 0; i < heads.length; i++) {
-      if (/^\s*(skills|keahlian|keterampilan)\s*$/i.test(heads[i].textContent)) {
-        return heads[i].closest('section') || heads[i].parentElement;
-      }
-    }
-    return null;
-  }
-
-  function run() {
-    // gundukan salju di garis pemisah About Me / Skills, dari ujung kiri ke kanan
-    document.querySelectorAll('.snow-ridge-wrap').forEach(function (n) { n.remove(); });
-    var sec = findSkills();
-    if (sec && sec.parentNode) {
-      var wrap = document.createElement('div');
-      wrap.className = 'snow-ridge-wrap';
-      wrap.setAttribute('aria-hidden', 'true');
-      wrap.innerHTML = '<div class="snow-ridge"></div>';
-      sec.parentNode.insertBefore(wrap, sec);
-    }
-    // salju di tombol hero (Contact Me, Download CV, English, Indonesia)
-    document.querySelectorAll('.btns a, .btns button').forEach(function (b) {
-      b.classList.add('snow-btn');
-    });
-  }
-
-  if (document.readyState === 'complete') run();
-  else window.addEventListener('load', run);
-})();
-</script>
-<!-- ============================================================
-  SANTA ADD-ON (versi ringkas) - Santa gendut melambai di dalam kereta kecil
-  membawa satu karung, duduk di SISI KANAN gundukan salju antara
-  About Me dan Skills.
-  CARA PASANG: tempel blok <script> ini di atas </body>,
-  SETELAH script snow-addon. Kalau versi Santa lama sudah terpasang,
-  hapus blok lamanya dulu (jangan sampai muncul dobel).
-============================================================ -->
-<script>
-(function () {
-  var css =
-    '.snow-santa-gap{height:80px}' +
-    '.santa-rig{position:absolute;right:4%;bottom:14px;z-index:2;display:flex;align-items:flex-end;' +
-      'transform-origin:100% 100%;pointer-events:none;user-select:none;' +
-      'filter:drop-shadow(0 0 8px rgba(0,229,255,.35))}' +
-    '.santa-rig .deer{font-size:34px;line-height:1;letter-spacing:0;margin-bottom:12px;white-space:nowrap}' +
-    '.santa-rig .rope{width:14px;height:0;border-top:2px dashed #ffca28;margin-bottom:38px}' +
-    '.santa-rig svg{width:160px;height:120px;display:block;margin-left:-3px}' +
-    '.santa-rock{animation:santaRock 3.2s ease-in-out infinite}' +
-    '@keyframes santaRock{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}' +
-    '.santa-wave{transform-origin:94px 54px;animation:santaWave 1s ease-in-out infinite alternate}' +
-    '@keyframes santaWave{from{transform:rotate(-24deg)}to{transform:rotate(16deg)}}' +
-    '@media (max-width:760px){.santa-rig{transform:scale(.7);right:2%}.santa-rock{animation:none}}' +
-    '@media (prefers-reduced-motion:reduce){.santa-rock,.santa-wave{animation:none}}' +
-    'body.no-snow .santa-rig,body.no-snow .snow-santa-gap{display:none}';
-  var st = document.createElement('style');
-  st.textContent = css;
-  document.head.appendChild(st);
-
-  var SVG =
-    '<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      // karung di belakang Santa
-      '<path d="M112 100 Q102 76 113 60 Q125 52 137 60 Q148 76 138 100 Z" fill="#c8a46a" stroke="#9a7640" stroke-width="1.5"/>' +
-      '<path d="M113 60 Q111 49 119 50 Q125 44 131 50 Q139 49 137 60 Z" fill="#c8a46a" stroke="#9a7640" stroke-width="1.5"/>' +
-      '<rect x="114" y="57" width="22" height="4" rx="2" fill="#d32f2f"/>' +
-      '<path d="M117 74 Q125 80 134 74 M116 86 Q125 92 135 86" stroke="#9a7640" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>' +
-      // badan Santa gendut
-      '<ellipse cx="70" cy="66" rx="32" ry="29" fill="#d32f2f"/>' +
-      '<ellipse cx="70" cy="68" rx="8" ry="21" fill="#fff"/>' +
-      '<circle cx="70" cy="60" r="2.4" fill="#8a8a8a"/><circle cx="70" cy="70" r="2.4" fill="#8a8a8a"/>' +
-      // lengan kiri bertumpu di tepi kereta
-      '<path d="M44 56 Q36 68 46 78" stroke="#d32f2f" stroke-width="12" stroke-linecap="round" fill="none"/>' +
-      '<circle cx="46" cy="79" r="6" fill="#fff"/>' +
-      // kepala
-      '<ellipse cx="70" cy="36" rx="15" ry="13" fill="#fff"/>' +
-      '<circle cx="70" cy="30" r="11.5" fill="#ffd7b5"/>' +
-      '<circle cx="65.5" cy="28" r="1.7" fill="#222"/><circle cx="74.5" cy="28" r="1.7" fill="#222"/>' +
-      '<circle cx="70" cy="32" r="2.6" fill="#ef8a80"/>' +
-      '<ellipse cx="70" cy="37" rx="8" ry="4.5" fill="#fff"/>' +
-      '<path d="M66 39 Q70 43 74 39" stroke="#c33" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
-      // topi
-      '<path d="M56 26 Q59 5 81 9 Q74 14 84 26 Z" fill="#d32f2f"/>' +
-      '<rect x="54" y="22" width="34" height="8" rx="4" fill="#fff"/>' +
-      '<circle cx="82" cy="9" r="5" fill="#fff"/>' +
-      // lengan kanan melambai
-      '<g class="santa-wave">' +
-        '<path d="M94 54 L114 35" stroke="#d32f2f" stroke-width="12" stroke-linecap="round" fill="none"/>' +
-        '<circle cx="116" cy="33" r="6.5" fill="#fff"/>' +
-      '</g>' +
-      // kereta kecil
-      '<path d="M22 80 H138 Q146 80 146 72 L148 90 Q146 102 132 102 H42 Q22 102 20 84 Z" fill="#b71c1c"/>' +
-      '<path d="M24 87 H146" stroke="#ffca28" stroke-width="2.6"/>' +
-      '<path d="M22 80 Q10 80 10 62" stroke="#ffca28" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
-      '<circle cx="10" cy="60" r="3.5" fill="#ffca28"/>' +
-      '<path d="M6 112 H132 Q150 112 150 98" stroke="#ffca28" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
-      '<path d="M52 102 V112 M118 102 V112" stroke="#ffca28" stroke-width="2.6"/>' +
-    '</svg>';
-
-  function run() {
-    document.querySelectorAll('.santa-rig, .snow-santa-gap').forEach(function (n) { n.remove(); });
-    var wrap = document.querySelector('.snow-ridge-wrap');
-    if (!wrap || !wrap.parentNode) return;
-
-    var gap = document.createElement('div');
-    gap.className = 'snow-santa-gap';
-    gap.setAttribute('aria-hidden', 'true');
-    wrap.parentNode.insertBefore(gap, wrap);
-
-    var rig = document.createElement('div');
-    rig.className = 'santa-rig santa-rock';
-    rig.setAttribute('aria-hidden', 'true');
-    rig.innerHTML = '<span class="deer">🦌🦌</span><span class="rope"></span>' + SVG;
-    wrap.appendChild(rig);
-  }
-
-  if (document.readyState === 'complete') run();
-  else window.addEventListener('load', run);
-})();
-</script>
-
-<!-- ============================================================
-  TREE ADD-ON - pohon Natal dengan lampu kedap-kedip di SISI KIRI
-  gundukan salju antara About Me dan Skills (Santa ada di sisi kanan).
-  CARA PASANG: tempel blok <script> ini di atas </body>,
-  SETELAH script santa-addon. Tidak perlu mengubah yang lain.
-============================================================ -->
-<script>
-(function () {
-  var css =
-    '.xmas-tree{position:absolute;left:5%;bottom:12px;z-index:2;pointer-events:none;user-select:none;' +
-      'transform-origin:0 100%;filter:drop-shadow(0 0 8px rgba(0,229,255,.25))}' +
-    '.xmas-tree svg{width:104px;height:132px;display:block;overflow:visible}' +
-    '.tree-light{animation:treeBlink 1.4s ease-in-out infinite;filter:drop-shadow(0 0 3px currentColor)}' +
-    '@keyframes treeBlink{0%,100%{opacity:1}50%{opacity:.2}}' +
-    '.tree-star{transform-box:fill-box;transform-origin:center;animation:treeStar 2s ease-in-out infinite;' +
-      'filter:drop-shadow(0 0 5px #ffd740)}' +
-    '@keyframes treeStar{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}' +
-    '@media (max-width:760px){.xmas-tree{transform:scale(.7);left:3%}}' +
-    '@media (prefers-reduced-motion:reduce){.tree-light,.tree-star{animation:none}}' +
-    'body.no-snow .xmas-tree{display:none}';
-  var st = document.createElement('style');
-  st.textContent = css;
-  document.head.appendChild(st);
-
-  var COLORS = ['#ff5252', '#ffd740', '#40c4ff', '#ff80ab', '#69f0ae', '#ffab40'];
-  var LIGHTS = [
-    [45,36],[57,44],[38,52],[62,52],
-    [40,60],[58,64],[30,76],[68,78],[48,72],
-    [30,92],[52,90],[70,94],[18,103],[40,100],[62,104],[80,104]
-  ];
-
-  function lights() {
-    return LIGHTS.map(function (p, i) {
-      var c = COLORS[i % COLORS.length];
-      // durasi dan jeda berbeda-beda supaya kedipnya tidak serempak
-      var dur = (1 + (i % 4) * 0.35).toFixed(2);
-      var delay = ((i * 0.37) % 1.6).toFixed(2);
-      return '<circle class="tree-light" cx="' + p[0] + '" cy="' + p[1] + '" r="3.2" fill="' + c +
-             '" style="color:' + c + ';animation-duration:' + dur + 's;animation-delay:-' + delay + 's"/>';
-    }).join('');
-  }
-
-  var SVG =
-    '<svg viewBox="0 0 100 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      // batang
-      '<rect x="42" y="106" width="16" height="16" rx="2" fill="#6d4c2a"/>' +
-      // tiga tingkat daun
-      '<polygon points="50,52 6,108 94,108" fill="#146b29"/>' +
-      '<polygon points="50,32 14,82 86,82" fill="#1b8a3a"/>' +
-      '<polygon points="50,14 24,56 76,56" fill="#22a045"/>' +
-      // salju di ujung tiap tingkat
-      '<path d="M50 14 L40 30 Q45 27 50 31 Q55 27 60 30 Z" fill="#fff"/>' +
-      '<path d="M50 32 L33 56 Q40 52 45 57 Q50 52 55 57 Q60 52 67 56 Z" fill="#fff"/>' +
-      '<path d="M50 52 L24 84 Q31 80 37 85 Q44 80 50 85 Q56 80 63 85 Q69 80 76 84 Z" fill="#fff" opacity=".95"/>' +
-      // bintang
-      '<polygon class="tree-star" points="50,2 52.6,8.4 59.5,8.9 54.2,13.3 55.9,20 50,16.4 44.1,20 45.8,13.3 40.5,8.9 47.4,8.4" fill="#ffd740"/>' +
-      // lampu kedap-kedip
-      lights() +
-      // dua kado kecil di bawah pohon
-      '<rect x="8" y="112" width="15" height="11" rx="1.5" fill="#d32f2f"/><rect x="14" y="112" width="3" height="11" fill="#ffca28"/>' +
-      '<rect x="76" y="114" width="13" height="9" rx="1.5" fill="#1976d2"/><rect x="81" y="114" width="3" height="9" fill="#fff59d"/>' +
-    '</svg>';
-
-  function run() {
-    document.querySelectorAll('.xmas-tree').forEach(function (n) { n.remove(); });
-    var wrap = document.querySelector('.snow-ridge-wrap');
-    if (!wrap) return;
-    var tree = document.createElement('div');
-    tree.className = 'xmas-tree';
-    tree.setAttribute('aria-hidden', 'true');
-    tree.innerHTML = SVG;
-    wrap.appendChild(tree);
-  }
-
-  if (document.readyState === 'complete') run();
-  else window.addEventListener('load', run);
-})();
 </script>
 <!-- Music toggle: music.mp3 -->
 <audio id="bgm" src="music.mp3" loop preload="none"></audio>
@@ -971,40 +500,6 @@ document.querySelectorAll('.co-toggle').forEach(function (b) {
   });
 })();
 </script>
-  <style>
-  .box.cert.snowman-card {
-    position: relative;
-    overflow: visible;
-  }
-  .box.cert.snowman-card::after {
-    content: "";
-    position: absolute;
-    top: -58px;
-    right: 24px;
-    width: 48px;
-    height: 64px;
-    z-index: 5;
-    pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Ccircle cx='30' cy='58' r='20' fill='white'/%3E%3Ccircle cx='30' cy='24' r='14' fill='white'/%3E%3Ccircle cx='25' cy='21' r='1.8' fill='%23222'/%3E%3Ccircle cx='35' cy='21' r='1.8' fill='%23222'/%3E%3Cpolygon points='30,25 43,28 30,30' fill='%23ff8a00'/%3E%3Crect x='15' y='35' width='30' height='6' rx='3' fill='%23e53935'/%3E%3Ccircle cx='30' cy='52' r='2' fill='%23222'/%3E%3Ccircle cx='30' cy='60' r='2' fill='%23222'/%3E%3Ccircle cx='30' cy='68' r='2' fill='%23222'/%3E%3C/svg%3E") no-repeat center / contain;
-  }
-</style>
-  <style>
-  body.snow-off #snow-layer { display: none !important; }
-  body.snow-off .box.cert.snowman-card::after { display: none !important; }
-</style>
-
-<script>
-document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('#snowToggle');
-  if (!b) return;
-  e.stopImmediatePropagation();
-  e.preventDefault();
-  var off = !document.body.classList.contains('snow-off');
-  document.body.classList.toggle('snow-off', off);
-  b.textContent = off ? '❄ Snow: OFF' : '❄ Snow: ON';
-  b.setAttribute('aria-pressed', String(!off));
-}, true);
-</script>
   <script>
 window.addEventListener('load', function () {
   var s = document.getElementById('snowToggle');
@@ -1038,8 +533,9 @@ const dict = {
     nav_projects: "Projects",
     nav_experience: "Experience",
     nav_contact: "Contact",
+nav_certifications: "Certifications",
     hero_loc: "Bekasi, West Java, Indonesia · Open to remote work",
-    hero_desc: "I label and evaluate data for AI projects. I combine annotation work with 15 years of warehouse operations experience, where accuracy, clear rules, and consistent process matter every day."
+    hero_desc: "Building reliable AI systems through precision data annotation, quality evaluation, and human-centered AI data workflows."
   },
   id: {
     btn_contact: "Hubungi Saya",
@@ -1050,8 +546,9 @@ const dict = {
     nav_projects: "Proyek",
     nav_experience: "Pengalaman",
     nav_contact: "Kontak",
+nav_certifications: "Sertifikasi",
     hero_loc: "Bekasi, Jawa Barat, Indonesia · Terbuka untuk kerja remote",
-    hero_desc: "Saya melabeli dan mengevaluasi data untuk proyek AI. Saya menggabungkan pekerjaan anotasi dengan 15 tahun pengalaman operasional gudang, di mana akurasi, aturan yang jelas, dan proses yang konsisten penting setiap hari.",
+    hero_desc: "Membangun sistem AI yang andal melalui anotasi data yang presisi, evaluasi kualitas, dan alur kerja data AI yang berpusat pada manusia.",
         about_title: "Tentang Saya",
     about_sub: "Latar belakang operasional, berfokus pada kualitas data.",
     fact1_k: "15 tahun",
