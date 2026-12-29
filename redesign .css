@@ -58,3 +58,5 @@ body{background-image:none}
 .hero,section.alt{background:transparent}
 /* blur dimatikan: berat jika latar di belakangnya terus bergerak */
 .box,.facts li{-webkit-backdrop-filter:none;backdrop-filter:none}
+html{background:#000}
+body{background:transparent}
