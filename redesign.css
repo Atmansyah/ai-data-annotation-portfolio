@@ -49,3 +49,11 @@ linear-gradient(90deg,transparent 38%,#000 58%)}
 @media(max-width:799px){.hero{background-color:#000}}
 /* keep outline buttons' borders complete */
 .btn.s{clip-path:none}
+
+/* ===== Latar hitam pekat + canvas bergerak ===== */
+html,body{background:#000}
+body{background-image:none}
+#net{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+.hero,section.alt{background:transparent}
+/* blur dimatikan: berat jika latar di belakangnya terus bergerak */
+.box,.facts li{-webkit-backdrop-filter:none;backdrop-filter:none}
