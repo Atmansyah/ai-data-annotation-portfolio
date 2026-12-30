@@ -65,3 +65,8 @@ header{box-shadow:0 1px 24px rgba(244,63,94,.3)}
 .hero h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn.p{background:var(--grad)}
 .hero .frame{box-shadow:0 0 28px rgba(251,113,133,.35)}
+/* Tombol bahasa aktif */
+.lang-switch .btn.active,
+.lang-switch .btn.on,
+.lang-switch .btn.is-active,
+.lang-switch .btn[aria-pressed="true"]{background:var(--grad)!important;border-color:transparent!important;color:#0b0b12!important}
