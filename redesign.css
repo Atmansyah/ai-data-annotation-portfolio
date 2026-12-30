@@ -58,3 +58,10 @@ body{background-image:none}
 .hero,section.alt{background:transparent}
 /* blur dimatikan: berat jika latar di belakangnya terus bergerak */
 .box,.facts li{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Tema sunset */
+:root{--cyan:#fb7185;--blue:#f43f5e;--violet:#c026d3;--line:rgba(251,113,133,.28);--grad:linear-gradient(100deg,#c026d3,#f43f5e,#fb923c,#facc15)}
+
+header{box-shadow:0 1px 24px rgba(244,63,94,.3)}
+.hero h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.p{background:var(--grad)}
+.hero .frame{box-shadow:0 0 28px rgba(251,113,133,.35)}
