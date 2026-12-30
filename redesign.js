@@ -52,14 +52,14 @@
       for (var j = i + 1; j < nodes.length; j++) {
         var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
         if (d < LINK * LINK) {
-          x.strokeStyle = 'rgba(251,113,133,' + (1 - Math.sqrt(d) / LINK) * 0.3 + ')';
+          x.strokeStyle = 'rgba(255,255,255,' + (1 - Math.sqrt(d) / LINK) * 0.3 + ')';
           x.beginPath();
           x.moveTo(a.x, a.y);
           x.lineTo(b.x, b.y);
           x.stroke();
         }
       }
-      x.fillStyle = ['#c026d3','#f43f5e','#fb923c','#facc15'][i % 4];
+      x.fillStyle = '#ffffff';
       x.fillRect(a.x - 1.5, a.y - 1.5, 3, 3);
     }
   }
