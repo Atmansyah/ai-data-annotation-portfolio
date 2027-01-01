@@ -104,18 +104,24 @@
 /* Chat "Ask me about my boss" pada robot kiri atas */
 (function () {
   var A = [ // [pola, jawaban Indonesia, jawaban Inggris]; urutan menentukan prioritas
-    [/lahir|umur|usia|birth|how old|\bage\b/, 'Untuk itu, silakan tanyakan langsung kepada beliau ya.', 'Please ask him directly about that.'],
+    [/github|git hub/, 'GitHub bos saya: github.com/Atmansyah', 'My boss\'s GitHub: github.com/Atmansyah'],
+    [/\bgay\b|homo/, 'Bos saya laki-laki sejati yang tampan.', 'My boss is a true gentleman, and a handsome one.'],
+    [/tampan|ganteng|cakep|handsome|good.?looking/, 'Kalau saya bukan AI, saya sudah berkencan dengannya. 😄', 'If I weren\'t an AI, I would already be dating him. 😄'],
+    [/kelamin|gender|laki|pria|cowok|cewek|wanita|perempuan|\bmale\b|female|\bsex\b|\ba man\b/, 'Bos saya laki-laki sejati.', 'My boss is a true gentleman.'],
+    [/umur|usia|how old|\bage\b/, 'Umur hanyalah sebuah angka.', 'Age is just a number.'],
+    [/lahir|birth/, 'Untuk itu, silakan tanyakan langsung kepada beliau ya.', 'Please ask him directly about that.'],
     [/kontak|hubungi|email|linkedin|contact|reach|hire|telepon|nomor|phone|whatsapp|\bwa\b/, 'Hubungi beliau lewat email gjkt.1712@gmail.com atau LinkedIn: linkedin.com/in/atmansyah-lubis-669543173', 'Email gjkt.1712@gmail.com or LinkedIn: linkedin.com/in/atmansyah-lubis-669543173'],
     [/tinggal|domisili|alamat|lokasi|live|located|location|remote/, 'Beliau tinggal di Bekasi, Jawa Barat, dan terbuka untuk kerja remote.', 'He lives in Bekasi, West Java, Indonesia, and is open to remote work.'],
     [/lulus|kuliah|kampus|pendidikan|jurusan|universitas|sarjana|education|degree|universit|stud/, 'Bos saya sarjana Akuntansi dari Universitas Gunadarma.', 'My boss has a B.Sc. in Accounting from Gunadarma University.'],
     [/skill|keahlian|kemampuan|keterampilan|bisa apa|good at/, 'Anotasi gambar dan video, review video egocentric, 3D bounding box, anotasi LiDAR dan floor plan, motion capture robotik, serta evaluasi respons AI.', 'Image and video annotation, egocentric video review, 3D bounding boxes, LiDAR and floor plan annotation, robotic motion capture, and AI response evaluation.'],
     [/bahasa|language|speak/, 'Bahasa Indonesia (penutur asli) dan bahasa Inggris (baca tulis profesional).', 'Indonesian (native) and English (professional reading and writing).'],
     [/kerja|pengalaman|riwayat|karir|work|experience|job|career/, 'Beliau mengerjakan proyek data AI (anotasi video, LiDAR, floor plan, motion capture, review video egocentric). Sebelumnya di operasional gudang, termasuk Warehouse Supervisor (PT Sundaya Indonesia, PT Makanan Sehat Nusantara).', 'He works on AI data projects (video, LiDAR, floor plan, motion capture, egocentric video review). Before that he worked in warehouse operations, including as Warehouse Supervisor (PT Sundaya Indonesia, PT Makanan Sehat Nusantara).'],
+    [/cerita|tentang|profil|ringkas|rangkum|perkenalkan|about|tell me|summar|profile|introduce|who is|who's|siapa (bos|boss|dia|beliau)/, 'Bos saya Atmansyah Lubis, AI Data Annotator, AI Trainer, dan Data Evaluator asal Bekasi. Beliau berpengalaman dalam anotasi video, review konten visual, 3D bounding box, data motion capture robotik, dan evaluasi respons AI, termasuk sebagai Subject Matter Expert bidang Supply Chain & Procurement. Beliau juga punya pengalaman 12 tahun di gudang dan logistik (2008-2020), lulusan S1 Akuntansi Universitas Gunadarma, teliti, dan terbuka untuk kerja remote.', 'My boss is Atmansyah Lubis, an AI Data Annotator, AI Trainer and Data Evaluator from Bekasi, Indonesia. He has experience in video annotation, visual content review, 3D bounding boxes, robotic motion capture data and AI response evaluation, including work as a Supply Chain & Procurement Subject Matter Expert. He also has 12 years in warehousing and logistics (2008-2020), holds an Accounting degree from Gunadarma University, is detail-oriented and is open to remote work.'],
     [/nama|name|siapa|who/, 'Nama bos saya Atmansyah Lubis.', 'My boss is Atmansyah Lubis.']
   ];
   function answer(q) {
     q = q.toLowerCase();
-    var id = /\b(apa|siapa|mana|kapan|berapa|bagaimana|gimana|bos|bosmu|mu|kamu|nya|beliau|dia|di|dari|yang|yg|bisa|saya|tanggal|tgl|lahir|tinggal|lulusan|kuliah|kampus|riwayat|kerja|pengalaman|pekerjaan|keahlian|bahasa|nama|hubungi|kontak|alamat|umur|usia|pendidikan|jurusan|halo)\b|nya\b/;
+    var id = /\b(apa|siapa|mana|kapan|berapa|bagaimana|gimana|bos|bosmu|mu|kamu|nya|beliau|dia|di|dari|yang|yg|bisa|saya|tanggal|tgl|lahir|tinggal|lulusan|kuliah|kampus|riwayat|kerja|pengalaman|pekerjaan|keahlian|bahasa|nama|hubungi|kontak|alamat|umur|usia|pendidikan|jurusan|halo|ceritakan|cerita|tentang|profil|ringkasan|rangkuman|perkenalkan|apakah|jenis|kelamin|tampan|ganteng|umurnya|github)\b|nya\b/;
     var en = id.test(q) ? 1 : 2;
     for (var i = 0; i < A.length; i++) if (A[i][0].test(q)) return A[i][en];
     return en === 2 ? 'Sorry, I don\'t know that yet. Please ask my boss directly.' : 'Maaf, saya belum tahu. Silakan tanyakan langsung kepada bos saya.';
