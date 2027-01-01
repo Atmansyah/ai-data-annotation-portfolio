@@ -41,7 +41,7 @@
     var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3';
-    var labels = [['Image', '#8b5cf6'], ['Video', '#d824c4'], ['Text', '#e0355c']];
+    var labels = [];
     svg.innerHTML = '<circle fill="none" stroke="#35e0ff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="4 10"/>' +
       labels.map(function (l) {
         return '<g><rect x="-30" y="-12" width="60" height="24" rx="12" fill="' + l[1] + '"/>' +
